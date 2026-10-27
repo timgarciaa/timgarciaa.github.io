@@ -22,7 +22,20 @@ export function Contact() {
     if (!env.service || !env.template || !env.key) return setStatus('error');
     setStatus('sending');
     try {
-      await emailjs.sendForm(env.service, env.template, form.current!, { publicKey: env.key });
+      // Param names match the EmailJS "Contact Us" template: {{name}} {{email}} {{title}} {{time}} {{message}}.
+      const company = String(data.get('company') ?? '').trim();
+      await emailjs.send(
+        env.service,
+        env.template,
+        {
+          name: data.get('name'),
+          email: data.get('email'),
+          title: `CV request from ${data.get('name')}${company ? ` (${company})` : ''}`,
+          time: new Date().toLocaleString(),
+          message: `${company ? `Company: ${company}\n\n` : ''}${data.get('message')}`,
+        },
+        { publicKey: env.key },
+      );
       setStatus('sent');
       form.current?.reset();
     } catch {
@@ -68,8 +81,8 @@ export function Contact() {
             </div>
           ) : (
             <form ref={form} onSubmit={onSubmit} className="grid gap-4 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2 md:p-8">
-              <Field name="from_name" label="Name" autoComplete="name" required />
-              <Field name="reply_to" label="Email" type="email" autoComplete="email" required />
+              <Field name="name" label="Name" autoComplete="name" required />
+              <Field name="email" label="Email" type="email" autoComplete="email" required />
               <Field name="company" label="Company (optional)" autoComplete="organization" className="sm:col-span-2" />
               <label className="flex flex-col gap-2 sm:col-span-2">
                 <span className="text-sm font-medium">Message</span>
