@@ -70,23 +70,64 @@ export const awards: { title: string; where: string; date: string }[] = [
   { title: '2nd Place, VB.NET Skills Competition', where: 'CICT IT Congress, Bulacan State University', date: 'Oct 2013' },
 ];
 
-export const mbq = {
-  name: "Serve N' Shout",
-  code: 'MBQ',
-  tagline: 'The badminton queue that runs the club night for you.',
-  description:
-    'An offline-first iPad web app I built for our badminton sessions. It checks players in, builds balanced doubles, rotates partners so nobody plays with the same person twice, and splits the court and shuttle costs at the end of the night.',
-  features: [
-    'Balanced doubles from skill and gender',
-    'Partner rotation with smart auto-swaps',
-    '“Winners stay” and set games per court',
-    'Shuttle tracking and cost split, rounded to the peso',
-    'Installable PWA that works offline',
-  ],
-  stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'DaisyUI', 'Zustand', 'Vitest', 'PWA'],
-  live: 'https://timgarciaa.github.io/my-badminton-queue/',
-  repo: 'https://github.com/timgarciaa/my-badminton-queue',
+export type Project = {
+  name: string;
+  code: string;
+  kind: string;
+  device: 'browser' | 'ipad';
+  icon: string;
+  screens: [string, string];
+  tagline: string;
+  description: string;
+  features: string[];
+  stack: string[];
+  live: string;
+  repo?: string;
 };
+
+export const projects: Project[] = [
+  {
+    name: 'Eatlets',
+    code: 'Pinoy Diet Weekly',
+    kind: 'Full-stack web app',
+    device: 'browser',
+    icon: '/eatlets/icon.png',
+    screens: ['/eatlets/screen-1.jpg', '/eatlets/screen-2.jpg'],
+    tagline: 'Plan a week of Filipino favourites in minutes.',
+    description:
+      'A meal planner built around Filipino food. Lay out a week from classics like adobo and sinigang, see calories and macros at a glance, let AI fill the week, and turn it all into a shopping list the whole family can share. The back end runs serverless on AWS, entirely inside the always-free tier.',
+    features: [
+      'Weekly planner from breakfast to merienda',
+      'Calories and macros per day and per week',
+      'AI auto-plan that avoids repeats',
+      'Shopping list you can tick off or email',
+      'Family sharing with invites',
+    ],
+    stack: ['React 19', 'Vite', 'TanStack Query', 'Tailwind', 'NestJS', 'AWS Lambda', 'DynamoDB', 'Cognito', 'Cloudflare Workers', 'Groq AI'],
+    live: 'https://pinoy-diet-weekly.timgarciaa.workers.dev/',
+  },
+  {
+    name: "Serve N' Shout",
+    code: 'MBQ',
+    kind: 'iPad PWA',
+    device: 'ipad',
+    icon: '/mbq/icon.png',
+    screens: ['/mbq/screen-1.jpg', '/mbq/screen-2.jpg'],
+    tagline: 'The badminton queue that runs the club night for you.',
+    description:
+      'An offline-first iPad web app I built for our badminton sessions. It checks players in, builds balanced doubles, rotates partners so nobody plays with the same person twice, and splits the court and shuttle costs at the end of the night.',
+    features: [
+      'Balanced doubles from skill and gender',
+      'Partner rotation with smart auto-swaps',
+      '“Winners stay” and set games per court',
+      'Shuttle tracking and cost split, rounded to the peso',
+      'Installable PWA that works offline',
+    ],
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'DaisyUI', 'Zustand', 'Vitest', 'PWA'],
+    live: 'https://timgarciaa.github.io/my-badminton-queue/',
+    repo: 'https://github.com/timgarciaa/my-badminton-queue',
+  },
+];
 
 export type Game = {
   id: 'robogolf' | 'roboblast' | 'robojump';

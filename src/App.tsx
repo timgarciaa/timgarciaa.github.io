@@ -5,7 +5,7 @@ import { Credentials } from './components/Credentials.tsx';
 import { Footer } from './components/Footer.tsx';
 import { GameLab } from './components/GameLab.tsx';
 import { Hero } from './components/Hero.tsx';
-import { MbqShowcase } from './components/MbqShowcase.tsx';
+import { Projects } from './components/Projects.tsx';
 import { Nav } from './components/Nav.tsx';
 import { Stack } from './components/Stack.tsx';
 import { ArcadeMode } from './easter-eggs/ArcadeMode.tsx';
@@ -62,7 +62,7 @@ function Site() {
         <About />
         <Stack />
         <Credentials />
-        <MbqShowcase />
+        <Projects />
         <GameLab />
         <Contact />
       </main>
