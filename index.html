@@ -24,5 +24,15 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Cloudflare Web Analytics (no cookies), on the live site only -->
+    <script>
+      if (location.hostname === 'timgarciaa.github.io') {
+        const s = document.createElement('script')
+        s.defer = true
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+        s.dataset.cfBeacon = '{"token": "e785e649c2e34fef8e45e1a4a4b6fdad"}'
+        document.body.appendChild(s)
+      }
+    </script>
   </body>
 </html>
